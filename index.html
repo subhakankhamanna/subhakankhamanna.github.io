@@ -21,6 +21,9 @@ a:hover,a:focus-visible{color:#184d88;text-decoration-color:currentColor}
 #mode:hover,#mode:focus-visible{color:var(--accent);outline-offset:4px}
 #mode svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #mode[aria-pressed=false] .sun,#mode[aria-pressed=true] .moon{display:none}
+footer{position:fixed;left:6vw;right:82px;bottom:max(22px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;pointer-events:none}
+footer p{margin:0;font:italic clamp(12px,1vw,14px)/1.35 'Helvetica Neue',Arial,sans-serif;text-wrap:balance}
+@media(max-width:700px){footer{left:7vw}}
 </style>
 <meta name="google-site-verification" content="SaXkpqNYiccx6S8RSDu9y4JV0GcfpAuOXEZM6Ccookw" />
 </head>
@@ -37,6 +40,7 @@ a:hover,a:focus-visible{color:#184d88;text-decoration-color:currentColor}
 <a href="mailto:subhakankha.manna@charite.de">Email</a>
 </nav>
 </main>
+<footer><p>Inspired by intestinal cross-sections and organoids.</p></footer>
 <button id="mode" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
