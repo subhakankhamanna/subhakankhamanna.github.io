@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhakankha Manna | Charité Berlin</title>
+<meta name="description" content="Postdoctoral researcher at Charité – Universitätsmedizin Berlin studying inflammation and colorectal cancer using spatial transcriptomics.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#342e2b;background:#fff7ed;font:16px/1.65 ui-monospace,Menlo,Consolas,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;background:#fff7ed}
+main{position:relative;padding:clamp(36px,10vh,120px) 6vw;pointer-events:none}
+h1{font:500 clamp(31px,3.8vw,66px)/1.12 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.05em;margin:0 0 24px;text-wrap:balance}
+p{margin:0;color:#64534b;font-size:clamp(14px,1.22vw,19px)}
+nav{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:32px;font-size:clamp(14px,1.1vw,18px)}
+a{pointer-events:auto;color:#a63c0b;text-decoration-color:#73969d;text-underline-offset:6px;padding:4px 0}
+a:hover,a:focus-visible{color:#184d88;text-decoration-color:currentColor}
+@media(max-width:700px){main{padding:7svh 7vw}nav{gap:10px 20px;margin-top:20px}h1{margin-bottom:18px}}
+@media(max-height:460px){main{padding-top:24px}nav{margin-top:12px}}
+#mode{position:fixed;right:22px;bottom:max(22px,env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:inherit;color:inherit;cursor:pointer}
+#mode:hover,#mode:focus-visible{color:var(--accent);outline-offset:4px}
+#mode svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mode[aria-pressed=false] .sun,#mode[aria-pressed=true] .moon{display:none}
+</style>
+<meta name="google-site-verification" content="SaXkpqNYiccx6S8RSDu9y4JV0GcfpAuOXEZM6Ccookw" />
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<h1>Subhakankha Manna</h1>
+<p>Postdoctoral researcher<br>Charité – Universitätsmedizin Berlin</p>
+<nav aria-label="Academic profiles and contact">
+<a href="https://scholar.google.com/citations?user=osnqeIEAAAAJ&amp;hl=en">Google Scholar</a>
+<a href="https://github.com/victormanna">GitHub</a>
+<a href="https://orcid.org/0000-0003-2360-0618">ORCID</a>
+<a href="https://www.linkedin.com/in/subhakankha-victor-manna/">LinkedIn</a>
+<a href="mailto:subhakankha.manna@charite.de">Email</a>
+</nav>
+</main>
+<button id="mode" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'),
+motion=matchMedia('(prefers-reduced-motion: reduce)');
+const palettes={
+ "porcelain": [
+  "#ffffff",
+  "#172e46",
+  "#485c70",
+  "#145ba6",
+  "#b74710",
+  "#8ba1b7",
+  "#174897",
+  "#1478d2",
+  "#729abe",
+  "#e96619"
+ ],
+ "fog": [
+  "#e4e9ee",
+  "#1d2b37",
+  "#415262",
+  "#254563",
+  "#a64209",
+  "#75899a",
+  "#263d55",
+  "#526f87",
+  "#8997a2",
+  "#db6115"
+ ],
+ "ice": [
+  "#e7f3ff",
+  "#102e53",
+  "#35516f",
+  "#104ca1",
+  "#096597",
+  "#739cbe",
+  "#133986",
+  "#1266ce",
+  "#089fc7",
+  "#527db9"
+ ],
+ "apricot": [
+  "#fff7ed",
+  "#342e2b",
+  "#64534b",
+  "#a63c0b",
+  "#184d88",
+  "#ba9577",
+  "#224c7a",
+  "#747e8a",
+  "#ef8627",
+  "#da490b"
+ ]
+};
+palettes.dark=['#000000','#ffffff','#d2d9ed','#82baff','#ff6bd9','#ffffff','#267aff','#79b6ff','#ffffff','#ff27be'];
+const mode=document.querySelector('#mode'),style=document.createElement('style');
+document.head.append(style);
+const requested=new URLSearchParams(location.search).get('theme');
+const light=requested!=='dark' && Object.hasOwn(palettes,requested)?requested:'apricot';
+let saved,ink,dark;
+try{saved=localStorage.getItem('manna-mode')}catch{}
+function applyMode(value){
+  dark=value;
+  const palette=palettes[dark?'dark':light];
+  style.textContent=`canvas,body{background:${palette[0]}}body{color:${palette[1]};--accent:${palette[4]}}p{color:${palette[2]}}a{color:${palette[3]};text-decoration-color:currentColor}a:hover,a:focus-visible{color:${palette[4]}}`;
+  ink=palette.slice(5);
+  mode.setAttribute('aria-pressed',String(dark));
+  mode.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+applyMode(requested==='dark'||(!requested&&saved==='dark'));
+mode.onclick=()=>{
+  applyMode(!dark);
+  try{localStorage.setItem('manna-mode',dark?'dark':'apricot')}catch{}
+  if(requested){
+    const url=new URL(location.href);
+    url.searchParams.delete('theme');
+    history.replaceState(null,'',url);
+  }
+  cacheDots();draw();
+};
+let vx=0,vy=0;
+let px,py,fx,fy,active=false,coords,angles,flow,dt=0;
+// Cache soft-edged circles once per palette for inexpensive subpixel drawing.
+const sprites=[];
+function cacheDots(){
+  sprites.length=0;
+  for(const color of ink){
+    const dot=document.createElement('canvas');
+    dot.width=dot.height=16;
+    const brush=dot.getContext('2d');
+    brush.fillStyle=color;
+    brush.beginPath();brush.arc(8,8,7.5,0,Math.PI*2);brush.fill();
+    sprites.push(dot);
+  }
+}
+let w,h,r,cx,cy,stars,points,burst=-10,time=0,last=0,frame,playing=!motion.matches;
+const {sin,cos,random}=Math, tau=2*Math.PI;
+function resize(){
+  if(!sprites.length)cacheDots();
+  const oldWidth=w,oldHeight=h;
+  w=innerWidth;h=innerHeight;
+  if(w===oldWidth && h===oldHeight)return;
+  const scale=Math.min(devicePixelRatio||1,2), mobile=w<=700;
+  canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);
+  cx=w*(mobile?.51:.71);cy=h*(mobile?.72:.575);
+  r=Math.min(w*(mobile?.36:.215),h*(mobile?.215:.335));
+  // A toolbar resize must not interrupt a burst or regenerate the membrane.
+  if(points){
+    const sx=w/oldWidth,sy=h/oldHeight;
+    for(const star of stars){star[0]*=sx;star[1]*=sy}
+    px*=sx;fx*=sx;py*=sy;fy*=sy;
+
+    draw();
+    return;
+  }
+  stars=Array.from({length:mobile?150:400},()=>[random()*w,random()*h,random()*2+2,random()*tau,.3+random()*.5,0,0,.96+random()*.02]);
+  points=Array.from({length:Math.min(3200,10*r)},()=>{
+    const a=random()*tau,b=random()*tau,spread=random()**7;
+    const reach=1.08+random()*.72, duration=1.65+random()*1.25;
+    return [a,b,.31+.025*sin(7*b)+spread*(random()-.45)*.55,random()*2+2,random(),reach,duration,random()*.38];
+  });
+  px=fx=cx;py=fy=cy;burst=-10;active=false;
+
+  flow=new Float32Array(points.length*4);
+  coords=new Float32Array(points.length*2);
+
+  angles=new Float32Array(points.length*2);
+  draw();
+}
+// Round the turn over a few pixels so velocity changes continuously at the wall.
+function reflect(p,limit){
+  const gap=limit*.5-Math.abs(p-limit*.5);
+  const d=Math.abs(gap), pad=Math.min(12,limit*.025);
+  const inset=d<pad?d*d*(2-d/pad)/pad:d;
+  return p<limit*.5?inset:limit-inset;
+}
+function stir(state,i,x,y,step){
+  if(!active)return;
+  const dx=x-fx,dy=y-fy,d2=dx*dx+dy*dy;
+  // Carry dots along the sweep without driving them away from a resting cursor.
+  if(d2>=80*80)return;
+  const weight=.055*step*(1-d2/(80*80))**2;
+  state[i]+=weight*vx;
+  state[i+1]+=weight*vy;
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  // Velocities in pixels per 60 Hz step. Smooth input between pointer events.
+  const step=dt*60, follow=1-Math.exp(-dt*30);
+  const mx=(px-fx)*follow,my=(py-fy)*follow;
+  fx+=mx;fy+=my;
+  const decay=.9**step;
+  vx=vx*decay+mx*.28;vy=vy*decay+my*.28;
+  const speed=Math.hypot(vx,vy);
+  if(speed>24){vx*=24/speed;vy*=24/speed}
+  for(const star of stars){
+    const [x,y,s,k,alpha]=star;
+    const drag=star[7]**step;
+    star[5]*=drag;star[6]*=drag;
+    stir(star,5,x,y,step);
+    star[0]=(x+step*(.2*cos(k)+star[5])+w+20)%(w+10)-10;
+    star[1]=(y+step*(.2*sin(k)+star[6])+h+20)%(h+10)-10;
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(sprites[0],star[0],star[1],s,s);
+  }
+  const drag=.94**step;
+  // Sample a folded membrane, then tilt and project it onto the screen.
+  for(let i=0;i<points.length;i++){
+    const [a,b,thick,size,light,reach,duration,delay]=points[i];
+    const u=a+time*.065,v=b+.48*sin(3*u+time*.35)+time*.14;
+    const ring=.69+.09*sin(3*u+time*.28)+.045*cos(5*u-time*.2)+thick*cos(v);
+    const x=ring*cos(u),y=ring*sin(u),z=thick*sin(v)+.22*sin(2*u+time*.32);
+    let X=cx+r*(.92*x+.39*y),Y=cy+r*(.78*y-.33*x+.53*z);
+    const age=time-burst-delay;
+    if(age>0 && age<duration+4.4){
+      const t=Math.min(1,age/duration);
+      const travel=reach*t*t*(3-2*t);
+      const back=Math.max(0,(age-duration)/4.4);
+      const mix=1-back*back*back*(10+back*(-15+6*back));
+      const right=w-size,bottom=h-size;
+      const bx=reflect(X+(angles[2*i]*right-X)*travel,right);
+      const by=reflect(Y+(angles[2*i+1]*bottom-Y)*travel,bottom);
+      X+=(bx-X)*mix;Y+=(by-Y)*mix;
+    }
+    // A weak spring returns displaced points to the moving membrane.
+    const j=i*4;
+    flow[j+2]=(flow[j+2]-.003*step*flow[j])*drag;
+    flow[j+3]=(flow[j+3]-.003*step*flow[j+1])*drag;
+    stir(flow,j+2,X+flow[j],Y+flow[j+1],step*.78);
+    X+=(flow[j]+=flow[j+2]*step);
+    Y+=(flow[j+1]+=flow[j+3]*step);
+    const tone=y+.3*x+.38*light+.21*sin(v);
+    const k=2*i;
+    coords[k]=X;coords[k+1]=Y;
+    const color=tone<-.32?1:tone<.27?2:tone<.81?3:4;
+    ctx.globalAlpha=Math.min(1,(.22+.66*light)*(.8+.55*z));
+    ctx.drawImage(sprites[color],X,Y,size,size);
+  }
+}
+function tick(now){
+  dt=last?Math.min(.04,(now-last)/1000):0;time+=dt;
+  last=now;draw();dt=0;
+  frame=requestAnimationFrame(tick);
+}
+function setPlaying(on){
+  last=0;playing=on;cancelAnimationFrame(frame);
+  if(on)frame=requestAnimationFrame(tick);
+}
+motion.onchange=e=>setPlaying(!e.matches);
+let inside=false;
+function approach(e,launch=false){
+  if(mode.contains(e.target))return;
+  px=e.clientX;py=e.clientY;
+  if(!active){fx=px;fy=py;vx=vy=0}
+  active=true;
+  const distance=Math.hypot(e.clientX-cx,e.clientY-cy);
+  if(distance>r*1.4)inside=false;
+  if(playing && distance<r*1.24 && (launch || !inside)){
+    inside=true;
+    if(time-burst>7.7){
+      burst=time;
+      // Map each point's bearing to the frame, biased toward the approach direction.
+      const bias=Math.atan2(py-cy,px-cx);
+      for(let i=0;i<points.length;i++){
+        const angle=Math.atan2(coords[i*2+1]-cy,coords[i*2]-cx);
+        const dir=angle+.52*sin(bias-angle);
+        const dx=cos(dir),dy=sin(dir);
+        const scale=.5/Math.max(Math.abs(dx),Math.abs(dy));
+        angles[2*i]=.5+scale*dx;angles[2*i+1]=.5+scale*dy;
+      }
+    }
+  }
+}
+// Use Touch Events on iOS so a browser pointercancel doesn't end a sweep.
+let finger=null;
+const touchEvents='ontouchstart' in window;
+function resetInput(){finger=null;active=false;inside=false}
+function startFinger(id,e){
+  resetInput();
+  if(e.target===canvas)finger={id,x:e.clientX,y:e.clientY,drag:false};
+}
+function moveFinger(e,event){
+  if(!finger)return;
+  if(!finger.drag){
+    const dx=e.clientX-finger.x,dy=e.clientY-finger.y;
+    if(Math.hypot(dx,dy)<6)return;
+    // Leave downward pulls and scrolling on short screens to the browser.
+    if(dy>Math.abs(dx) || (Math.abs(dy)>Math.abs(dx) &&
+        document.documentElement.scrollHeight>innerHeight+1)){
+      resetInput();return;
+    }
+    finger.drag=true;
+    fx=finger.x;fy=finger.y;vx=vy=0;active=true;
+  }
+  if(event.cancelable && playing)event.preventDefault();
+  approach(e);
+}
+function endFinger(e){
+  if(finger && !finger.drag && Math.hypot(e.clientX-finger.x,e.clientY-finger.y)<10)
+    approach(e,true);
+  resetInput();
+}
+if(touchEvents){
+  addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){resetInput();return}
+    const t=e.touches[0];
+    startFinger(t.identifier,t);
+  },{passive:true});
+  canvas.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    if(e.touches.length!==1 || t.identifier!==finger?.id){resetInput();return}
+    moveFinger(t,e);
+  },{passive:false});
+  addEventListener('touchend',e=>{
+    const t=e.changedTouches[0];
+    if(t.identifier===finger?.id)endFinger(t);
+  },{passive:true});
+  addEventListener('touchcancel',resetInput);
+}
+addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'){approach(e,e.button===0);return}
+  if(!touchEvents){
+    if(e.isPrimary)startFinger(e.pointerId,e);
+    else resetInput();
+  }
+});
+addEventListener('pointermove',e=>{
+  if(e.pointerType!=='touch')approach(e);
+  else if(!touchEvents && e.pointerId===finger?.id)moveFinger(e,e);
+});
+addEventListener('pointerup',e=>{
+  if(!touchEvents && e.pointerType==='touch' && e.pointerId===finger?.id)endFinger(e);
+});
+function pointerExit(e){
+  if(e.pointerType!=='touch' || !touchEvents)resetInput();
+}
+addEventListener('pointerout',e=>{if(!e.relatedTarget)pointerExit(e)});
+addEventListener('pointercancel',pointerExit);
+addEventListener('blur',resetInput);
+addEventListener('resize',resize);
+resize();setPlaying(playing);
+</script>
+</body>
+</html>
