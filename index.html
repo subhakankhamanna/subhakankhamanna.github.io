@@ -99,7 +99,7 @@ const palettes={
   "#da490b"
  ]
 };
-palettes.dark=['#000000','#ffffff','#d2d9ed','#82baff','#ff6bd9','#ffffff','#267aff','#79b6ff','#ffffff','#ff27be'];
+palettes.dark=['#000000','#ffffff','#d2d9ed','#FF811B','#FFB36B','#ffffff','#727983','#A0A8B1','#E0E1E3','#FF811B'];
 const mode=document.querySelector('#mode'),style=document.createElement('style');
 document.head.append(style);
 const requested=new URLSearchParams(location.search).get('theme');
@@ -239,7 +239,7 @@ function draw(){
     const tone=y+.3*x+.38*light+.21*sin(v);
     const k=2*i;
     coords[k]=X;coords[k+1]=Y;
-    const color=tone<-.32?1:tone<.27?2:tone<.81?3:4;
+    const color=tone<-.32?1:tone<.27?2:tone<(dark ? .45 : .81)?3:4;
     ctx.globalAlpha=Math.min(1,(.22+.66*light)*(.8+.55*z));
     ctx.drawImage(sprites[color],X,Y,size,size);
   }
